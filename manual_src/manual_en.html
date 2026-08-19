@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure Creator v7 — User Manual</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+         color: #1a1a1a; line-height: 1.6; font-size: 10.5pt; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4px 0; }
+  h2 { font-size: 14.5pt; border-bottom: 2.5px solid #1f77b4; padding-bottom: 4px;
+       margin: 26px 0 10px 0; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #1f77b4; margin: 16px 0 6px 0; page-break-after: avoid; }
+  p, li { margin: 4px 0; }
+  code { background: #f3f3f3; border-radius: 3px; padding: 0 3px; font-size: 9.3pt; }
+  img { max-width: 100%; border: 1px solid #d8d8d8; border-radius: 4px; margin: 6px 0;
+        page-break-inside: avoid; }
+  img.half { max-width: 62%; display: block; margin-left: auto; margin-right: auto; }
+  img.small { max-width: 46%; }
+  .imgrow { display: flex; gap: 10px; align-items: flex-start; page-break-inside: avoid; }
+  .imgrow img { flex: 1; min-width: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt;
+          page-break-inside: avoid; }
+  th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #eef4fa; }
+  kbd { background: #f0f0f0; border: 1px solid #ccc; border-radius: 3px;
+        padding: 0 4px; font-size: 9pt; font-family: inherit; }
+  .tip { background: #f2f8f2; border-left: 4px solid #2ca02c; padding: 6px 10px;
+         margin: 8px 0; font-size: 9.8pt; page-break-inside: avoid; }
+  .warn { background: #fdf6ec; border-left: 4px solid #e8a33d; padding: 6px 10px;
+          margin: 8px 0; font-size: 9.8pt; page-break-inside: avoid; }
+  .cover { text-align: center; padding-top: 150px; page-break-after: always; }
+  .cover img { border: none; width: 150px; }
+  .cover .sub { color: #666; font-size: 12pt; margin-top: 8px; }
+  .cover .meta { color: #999; font-size: 10pt; margin-top: 60px; line-height: 1.9; }
+  .toc { page-break-after: always; }
+  .toc ol { columns: 2; font-size: 10.5pt; }
+  section { page-break-inside: auto; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img src="icon.png" alt="">
+  <h1>Figure Creator</h1>
+  <div class="sub">A tool for quickly making publication- and presentation-ready graphs — User Manual</div>
+  <div class="meta">
+    Version 7 · 2026-07-19<br>
+    made by Won-Young Choi (KIST)
+  </div>
+</div>
+
+<div class="toc">
+  <h2>What Figure Creator is for</h2>
+  <p>Figure Creator helps you turn measurement data (CSV / TXT / Excel) into <b>clean, journal-ready figures quickly</b>,
+  with a live preview and direct on-canvas editing. The goal is figure making — layout, styling, and export — not data
+  analysis. You point at your columns, choose a plot style, tune the look, and export at an exact physical size and DPI.</p>
+  <div class="tip"><b>New in v7:</b> the whole interface is available in <b>English or Korean</b>. Switch anytime with the
+  compact <b>EN/KO</b> button at the right end of the top toolbar. New installations start in English; your later choice is remembered.</div>
+  <h2>Contents</h2>
+  <ol>
+    <li>Screen layout</li>
+    <li>Quick start (5 steps)</li>
+    <li>Loading data — the column role table</li>
+    <li>Series styling</li>
+    <li>Guide by plot type</li>
+    <li>Axis &amp; box settings</li>
+    <li>Multiple panels and layout</li>
+    <li>Panel labels and image panels</li>
+    <li>Interactive canvas (mouse &amp; keyboard)</li>
+    <li>Annotations · reference lines · spans</li>
+    <li>Math (LaTeX) input</li>
+    <li>Journal specs · color palettes</li>
+    <li>Saving presets and projects</li>
+    <li>Exporting</li>
+    <li>Shortcuts / troubleshooting</li>
+  </ol>
+</div>
+
+<section class="pb">
+<h2>Installing and opening the app for the first time (macOS)</h2>
+<div class="warn"><b>Important:</b> this build is not signed with an Apple Developer ID or notarized by Apple. Only override macOS security after confirming that the download came from the creator's official distribution page. Do not override a warning that explicitly says the app contains malware or is damaged, or if the source is uncertain.</div>
+<ol>
+  <li>Download <code>FigureCreator-v7-macOS-AppleSilicon.zip</code> and double-click it to extract the archive.</li>
+  <li>Move <b>FigureCreator.app</b> to the Applications folder.</li>
+  <li>Double-click the app once. If macOS says the developer cannot be verified or Apple cannot check it for malicious software, close the alert.</li>
+  <li>Open <b>Apple menu  → System Settings → Privacy &amp; Security</b>, then scroll down to the <b>Security</b> section.</li>
+  <li>Click <b>Open Anyway</b> for FigureCreator. This button is available for about one hour after the first launch attempt.</li>
+  <li>Enter your Mac login password and click <b>Open</b> again. You can launch the app normally from then on.</li>
+</ol>
+<div class="tip">The current macOS build supports <b>Apple Silicon (M1/M2/M3/M4 family)</b>. It does not run on Intel Macs.</div>
+</section>
+
+<section>
+<h2>1. Screen layout</h2>
+<img src="01_overview_en.png" alt="Full window">
+<table>
+  <tr><th>Area</th><th>Role</th></tr>
+  <tr><td><b>Left — data panel</b></td><td>Load files · read settings (Header Skip) · the <b>column role table</b> · add series / series list</td></tr>
+  <tr><td><b>Center — preview canvas</b></td><td>Live WYSIWYG preview. Click and drag to edit directly (see section 9)</td></tr>
+  <tr><td><b>Right — settings tabs</b></td><td>Series / Axis·Box / Panel+ / Legend·Grid / Figure·Preset / Notes (annotations) / Export — each with sub-tabs</td></tr>
+  <tr><td><b>Top toolbar</b></td><td>Undo/redo · Copy figure · 𝑓ₓ math help · Zoom to region · Edit-panel selector · Preview zoom · Data-panel toggle · Settings search · <b>EN/KO</b></td></tr>
+</table>
+<div class="tip">The preview-zoom slider changes <b>the on-screen display only</b>. Saved output always follows the size (inch) and export DPI set in the Figure / Presets tab.</div>
+<h3>Workspace sizing and settings search</h3>
+<ul>
+  <li>Drag the boundaries beside the left data panel or right settings panel to resize them. Their widths and the data panel's collapsed state are restored next time.</li>
+  <li>Use <b>◀ Data / ▶ Data</b> on the toolbar to collapse or reopen the left data panel.</li>
+  <li>Type <code>colorbar</code>, <code>broken axis</code>, <code>journal</code>, etc. in <b>Search settings</b>, then press Enter. Figure Creator opens the matching tab, sub-tab, and control. Korean queries work too.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Quick start (5 steps)</h2>
+<ol>
+  <li><b>Add file...</b> — CSV / TXT / Excel supported. The number of <code>#</code> comment lines at the top of instrument files is auto-estimated (adjust manually in Read settings).</li>
+  <li><b>Assign column roles</b> — in the role table, set each column to X / Y / Z / X error / Y error.</li>
+  <li><b>"Add series with the assigned roles"</b> — multiple Y columns create multiple series.</li>
+  <li><b>Refine the look</b> — use the tabs on the right, or click elements directly on the canvas.</li>
+  <li><b>Export</b> — PNG / PDF / SVG / EPS / TIFF, or copy to the clipboard with <kbd>⌘⇧C</kbd>.</li>
+</ol>
+</section>
+
+<section class="pb">
+<h2>3. Loading data — the column role table</h2>
+<img src="02_data_panel.png" class="half" alt="Data panel">
+<p>You assign a <b>role</b> to each column, and that role <b>is</b> the column's meaning. Roles are remembered per file.</p>
+<table>
+  <tr><th>Role</th><th>Meaning</th></tr>
+  <tr><td>X</td><td>Horizontal axis (angle on a polar panel)</td></tr>
+  <tr><td>Y</td><td>Vertical axis — each Y column becomes its own series</td></tr>
+  <tr><td>Z</td><td>Color value for a heatmap / z coordinate for a 3D plot</td></tr>
+  <tr><td>X error / Y error</td><td>Error bars — <b>shown automatically once assigned</b> (style them in Series &gt; Error)</td></tr>
+</table>
+<div class="tip"><b>Retroactive:</b> changing the X / Z / error roles updates the series already made from this file immediately. Only the Y role applies when you next add series.</div>
+<p>Turn on <b>"Show only series on the current panel"</b> above the series list to tidy things up when you have many panels.</p>
+</section>
+
+<section>
+<h2>4. Series styling</h2>
+<img src="03_series_tab.png" class="half" alt="Series tab">
+<p>Applies to the one selected series. Sub-tabs:</p>
+<table>
+  <tr><th>Sub-tab</th><th>Contents</th></tr>
+  <tr><td>Basic</td><td>Legend label (math allowed) · show on/off · color · type (scatter / line / bar / heatmap / surface) · Y axis (primary / secondary) · which panel · Y offset</td></tr>
+  <tr><td>Line / Symbol</td><td>Line width/style · <b>connect mode</b> (straight / spline / B-spline / 3 step styles) · fill under line · marker shape/size/open/edge</td></tr>
+  <tr><td>Bar</td><td>Bar width ratio · opacity · edge (multiple bar series are auto-grouped)</td></tr>
+  <tr><td>Error</td><td>Cap size · line width · show every N · color (assign columns on the left)</td></tr>
+  <tr><td>Mapping / 3D</td><td>11 colormaps · manual color range (min/max) · colorbar and its style (number/label size, thickness, gap, outline, ticks)</td></tr>
+  <tr><td>Fit</td><td>Optional linear guide line (ax+b / ax) with equation and R², extrapolation, and x=0 extension — a convenience for illustration, not an analysis tool</td></tr>
+</table>
+<h3>Line connect modes</h3>
+<img src="17_connect_modes.png" alt="6 connect modes">
+<p>A spline passes through every point; a B-spline is the smoothest and only approximates the points. Both are safe for data where x reverses, such as hysteresis loops.</p>
+</section>
+
+<section class="pb">
+<h2>5. Guide by plot type</h2>
+
+<h3>5.1 XRD-style offset stack</h3>
+<div class="imgrow">
+  <img src="10_xrd_stack.png" alt="XRD stack">
+  <div style="flex:1">
+    <p>Axis · Box &gt; Advanced &gt; <b>Offset stack</b>: the Nth series gets N × step added automatically, so curves stack upward. It adds to each series' own Y offset in the Series tab.</p>
+    <p>Turn off "Show tick numbers" to make an arb.-units figure. This example combines reference lines (gray dashed), a shaded span (green), and fill-under.</p>
+  </div>
+</div>
+
+<h3>5.2 Bar charts</h3>
+<div class="imgrow">
+  <img src="11_bar.png" alt="Bar">
+  <div style="flex:1">
+    <p>Bar series on the same panel are automatically placed side by side (grouped) per x position — series from different files are aligned by x value (number) or category name (text).</p>
+    <p>Assign a Y error column and the error bars appear too.</p>
+  </div>
+</div>
+
+<h3>5.3 2D mapping (heatmap)</h3>
+<div class="imgrow">
+  <img src="12_heatmap.png" alt="Heatmap">
+  <div style="flex:1">
+    <p>On a normal panel set the type to <b>heatmap</b>; a Z-role column is required. The (X, Y, Z) columns become a colormap.</p>
+    <p>Regular grids (like an instrument sweep) render as an exact pixel map; irregular scatter is drawn by automatic triangulation.</p>
+    <p><b>Click the colorbar</b> to jump straight to Series &gt; Mapping / 3D.</p>
+  </div>
+</div>
+
+<h3>5.4 3D plots (line · points · surface)</h3>
+<div class="imgrow">
+  <img src="13_surface.png" alt="3D surface">
+  <div style="flex:1">
+    <p>In Panel+ &gt; Type / Layout, set the panel type to <b>3d</b>. A Z-role column is required.</p>
+    <ul>
+      <li>scatter / line / scatter_line → 3D curves and points</li>
+      <li>surface → 3D surface (colormap)</li>
+    </ul>
+    <p><b>Drag with the mouse = rotate the view</b> (release to save the angle, synced with the Panel+ spin boxes). <kbd>Option</kbd>+drag = move the panel.</p>
+    <p>The Z-axis label and range are in Axis · Box &gt; Y2 · Z. If the colorbar overlaps the Z-axis label, increase "Colorbar gap".</p>
+  </div>
+</div>
+
+<h3>5.5 Angular / polar plots</h3>
+<div class="imgrow">
+  <img src="14_polar_outside.png" alt="Polar">
+  <div style="flex:1">
+    <p>Set the panel type to <b>polar</b>: X column = angle (choose degrees or radians), Y column = radius.</p>
+    <p><b>Two r-tick positions</b> (Panel+ tab): inside (default), or an <b>outside vertical axis</b> — the axis line, ticks, and numbers run vertically outside the circle, with "Outside axis gap" controlling the margin.</p>
+    <p>A logarithmic r axis (Axis · Box &gt; Y-axis Log scale), the angular tick spacing (°), and the r-tick spacing (Axis · Box &gt; Y-axis tick spacing) are all adjustable.</p>
+  </div>
+</div>
+
+<h3>5.6 Broken Y axis</h3>
+<div class="imgrow">
+  <img src="15_broken.png" alt="Broken axis">
+  <div style="flex:1">
+    <p>Axis · Box &gt; Advanced &gt; <b>Broken Y axis</b>: cuts out the given range and joins the lower and upper segments with a <b>//</b> mark — for showing a small signal and a huge peak in one figure.</p>
+    <p>A manual Y range (min/max) is applied as the outer bounds.</p>
+    <div class="warn">Rectangular panels only — cannot be combined with double-Y, bar, or heatmap.</div>
+  </div>
+</div>
+</section>
+
+<section class="pb">
+<h2>6. Axis &amp; box settings</h2>
+<img src="04_axis_tab.png" class="half" alt="Axis / Box tab">
+<p>Sub-tabs: <b>X-axis / Y-axis / Y2 · Z / Box / Advanced</b>. For each axis:</p>
+<ul>
+  <li>Label (math allowed) + <b>Show label / Show tick numbers on-off</b> (for arb.-units figures)</li>
+  <li>Font size, Log scale, auto/manual range — a manual range <b>accepts exponent notation (2.5e-6)</b> with no digit limit</li>
+  <li>Tick notation: auto / plain / scientific / engineering (µ, m, k...) / scaled (divide by 10ⁿ)</li>
+  <li>Tick spacing (major tick step)</li>
+</ul>
+<p><b>Box</b>: spine and major/minor ticks on/off for each of the four sides, tick direction (in/out), length, width, and spine width.<br>
+<b>Advanced</b>: panel title · broken Y axis · offset stack.</p>
+<div class="tip">On the canvas, <b>clicking an axis label or a tick number</b> jumps straight to the matching field (including the 3D Z axis and polar outside ticks).</div>
+</section>
+
+<section>
+<h2>7. Multiple panels and layout</h2>
+<img src="06_figure_tab.png" class="half" alt="Figure tab">
+<h3>Grid mode</h3>
+<ul>
+  <li>Set rows × cols and the row/column gaps</li>
+  <li><b>Drag the boundary between panels</b> to change the row/column size ratio (1:1 magnet at equal size)</li>
+  <li>Share X/Y axis + <b>Join panels</b>: zero gap, labels on the outside only, duplicate boundary ticks tidied automatically</li>
+</ul>
+<h3>Free layout</h3>
+<div class="imgrow">
+  <img src="16_free_layout.png" alt="Free layout">
+  <div style="flex:1">
+    <p>Place each panel's position and size freely — e.g. a large graph on the left plus an image on the right.</p>
+    <ul>
+      <li>Drag a panel = move; edge/corner handles = resize (<kbd>Shift</kbd> = keep ratio)</li>
+      <li>Snap magnet: align to other panels' edges · match size · figure borders</li>
+      <li>Arrow keys = nudge (<kbd>Shift</kbd> = larger, <kbd>Option</kbd> = finer)</li>
+      <li>Right-click = copy/paste style · duplicate · delete (or <kbd>Delete</kbd>)</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="pb">
+<h2>8. Panel labels and image panels (Panel+ tab)</h2>
+<img src="05_panelplus_tab.png" class="half" alt="Panel+ tab">
+<ul>
+  <li><b>Panel type</b>: normal / polar / 3d + per-type options (angle unit, r-tick position/spacing, 3D view)</li>
+  <li><b>Panel label</b>: paper-style a, (b), A... free text, four positions (left/right × inside/outside) + fine-tuning</li>
+  <li><b>External image panel</b>: place a PNG / JPG / SVG in a panel (schematic, TEM, etc.). fit (keep ratio) / fill / manual (zoom — the occupied area grows)</li>
+  <li><b>Position / size</b>: numeric panel rect entry in free-layout mode</li>
+</ul>
+</section>
+
+<section>
+<h2>9. Interactive canvas</h2>
+<table>
+  <tr><th>Action</th><th>Result</th></tr>
+  <tr><td>Click a panel / click empty space</td><td>Select the panel (blue dashed outline + handles) / deselect</td></tr>
+  <tr><td>Click a curve, marker, or bar</td><td>Select that series + open the Series tab</td></tr>
+  <tr><td>Click an axis label or tick number</td><td>Jump to the matching Axis · Box sub-tab and field (X/Y/Y2/Z and polar)</td></tr>
+  <tr><td>Click the colorbar</td><td>Series &gt; Mapping / 3D (colorbar settings)</td></tr>
+  <tr><td>Click + drag the legend</td><td>Open the Legend · Grid tab + move it</td></tr>
+  <tr><td>Drag an annotation</td><td>Move the annotation</td></tr>
+  <tr><td><kbd>⌘/Ctrl</kbd>+wheel · trackpad pinch</td><td>Zoom the preview</td></tr>
+  <tr><td>Toggle 🔍 Zoom to region then drag · <kbd>⌘/Ctrl</kbd>+drag</td><td><b>Magnifier (box zoom)</b>: the selected rectangle becomes the axis range (rectangular panels, log axes supported)</td></tr>
+  <tr><td>Double-click (magnifier mode)</td><td>Restore auto axis range</td></tr>
+  <tr><td>Drag a panel / drag a handle</td><td>Move / resize (free layout, <kbd>Shift</kbd> = ratio)</td></tr>
+  <tr><td>Drag inside a 3D panel</td><td>Rotate the view (<kbd>Option</kbd>+drag = move the panel)</td></tr>
+  <tr><td>Drag a grid boundary</td><td>Change the row/column size ratio</td></tr>
+  <tr><td>Right-click a panel</td><td>Copy/paste style · duplicate · delete · reset ratios</td></tr>
+  <tr><td>Arrow keys / <kbd>Delete</kbd></td><td>Nudge / delete a panel (free layout)</td></tr>
+</table>
+</section>
+
+<section class="pb">
+<h2>10. Annotations · reference lines · spans (Notes tab)</h2>
+<img src="07_annot_tab.png" class="half" alt="Annotations tab">
+<ul>
+  <li><b>Text annotations</b>: text (math allowed) pinned to data coordinates + an optional arrow. Draggable on the canvas.</li>
+  <li><b>Reference lines</b>: vertical (x position) / horizontal (y position) marker lines — e.g. to mark a peak position. Color, line style, width.</li>
+  <li><b>Spans</b>: a shaded band between two positions (opacity, with a <b>gradient</b> option — fading from position to position 2)</li>
+  <li>Polar panel: a vertical line = an angular ray, a horizontal line = a radius circle</li>
+</ul>
+</section>
+
+<section>
+<h2>11. Math (LaTeX) input</h2>
+<div class="imgrow">
+  <img src="18_latex_dialog.png" alt="Math help">
+  <div style="flex:1">
+    <p>In any label, legend, annotation, or panel title, the part wrapped in <code>$...$</code> is rendered as math.</p>
+    <p>The <b>𝑓ₓ Math syntax</b> button on the toolbar opens a cheat sheet of 12 common patterns shown with live rendering (the code on the left is copyable).</p>
+    <p>e.g. <code>$\mu_0 H$ (mT)</code>, <code>$2\theta$ (deg.)</code>, <code>$R_{xy}$</code>, <code>$V_{xy}^{2\omega}$</code></p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>12. Journal specs · color palettes (Figure / Presets &gt; Size / Style)</h2>
+<table>
+  <tr><th>Journal</th><th>Single column</th><th>Double column</th></tr>
+  <tr><td>Nature / Nature family</td><td>3.50" (89 mm)</td><td>7.20" (183 mm)</td></tr>
+  <tr><td>APS (PRL, PRB, PRM...)</td><td>3.37" (86 mm)</td><td>6.97" (177 mm)</td></tr>
+  <tr><td>ACS (Nano Lett. ...)</td><td>3.25" (83 mm)</td><td>7.00" (178 mm)</td></tr>
+  <tr><td>Wiley (Adv. Mater. ...)</td><td>3.50" (89 mm)</td><td>7.20" (183 mm)</td></tr>
+  <tr><td>Elsevier (JMMM ...)</td><td>3.54" (90 mm)</td><td>6.69" (170 mm)</td></tr>
+</table>
+<p>Choosing one from the combo applies the width immediately, and a <b>cm conversion</b> is shown live below the size spin boxes. Max height is typically 9.0–9.5", and resolution 300 dpi (min) / 600 dpi (preferred).</p>
+<p><b>Color palettes</b>: Default (matplotlib) / Colorblind-safe (Okabe-Ito) / Origin style / Muted / High contrast — applied to new series' colors, and "Recolor existing series with the palette" reassigns them all at once.</p>
+</section>
+
+<section class="pb">
+<h2>13. Saving presets and projects (Figure / Presets &gt; Save)</h2>
+<table>
+  <tr><th></th><th>Style preset</th><th>Project</th></tr>
+  <tr><td>Contents</td><td>The whole figure style (no data)</td><td>Style + series + file paths</td></tr>
+  <tr><td>Use</td><td>Reuse a look, e.g. "style for a Nature single column"</td><td>Reopen the entire piece of work later</td></tr>
+  <tr><td>Format</td><td colspan="2">JSON — compatible with earlier-version (v1–v6) files</td></tr>
+</table>
+<div class="warn">A project stores the <b>file paths</b>, not the data itself. If you move the original data files, you'll get a "could not find" notice when reopening.</div>
+</section>
+
+<section>
+<h2>14. Exporting</h2>
+<ul>
+  <li>Formats: PNG / PDF / SVG / EPS / TIFF — several at once</li>
+  <li>Saved size = the inch size from the Figure tab exactly (no cropping), resolution = export DPI</li>
+  <li><b>Copy figure</b> (<kbd>⌘⇧C</kbd>): a PNG at the export DPI to the clipboard — paste straight into slides</li>
+</ul>
+</section>
+
+<section>
+<h2>15. Shortcuts / troubleshooting</h2>
+<h3>Shortcuts</h3>
+<table>
+  <tr><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td>Undo / redo (a drag or a run of edits is grouped into one step)</td></tr>
+  <tr><td><kbd>⌘⇧C</kbd></td><td>Copy the figure to the clipboard</td></tr>
+  <tr><td><kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd></td><td>Focus Search settings</td></tr>
+  <tr><td><kbd>⌘⇧B</kbd> / <kbd>Ctrl+Shift+B</kbd></td><td>Collapse / expand the left data panel</td></tr>
+  <tr><td>Arrow keys (<kbd>Shift</kbd>/<kbd>Option</kbd>)</td><td>Move the selected panel — larger / finer (free layout)</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Delete the selected panel (free layout)</td></tr>
+</table>
+<h3>Common issues</h3>
+<table>
+  <tr><th>Symptom</th><th>Fix</th></tr>
+  <tr><td>File shows ⚠ and won't load</td><td>Set Header Skip Rows to the number of comment lines at the top of the file</td></tr>
+  <tr><td>Text looks broken in the figure</td><td>The figure font (Arial, etc.) has no glyphs for that script — use Latin text in labels</td></tr>
+  <tr><td>heatmap/3D says "needs a Z column"</td><td>Assign a Z-role column in the role table on the left</td></tr>
+  <tr><td>Colorbar overlaps the Z-axis label</td><td>Increase Series &gt; Mapping / 3D &gt; Colorbar gap</td></tr>
+  <tr><td>A 3D panel won't move</td><td>Dragging inside rotates it — use <kbd>Option</kbd>+drag to move, edges to resize</td></tr>
+  <tr><td>Error bars don't show</td><td>Check that an X/Y error column is assigned in the role table on the left</td></tr>
+  <tr><td>Undo a magnified range</td><td>Double-click the plot in magnifier mode, or check "Auto range" in the Axis · Box tab. <kbd>⌘Z</kbd> works too</td></tr>
+  <tr><td>The left data panel is missing</td><td>Click <b>▶ Data</b> on the toolbar or press <kbd>⌘⇧B</kbd></td></tr>
+  <tr><td>Unidentified developer warning</td><td>Follow "Installing and opening the app for the first time" and use <b>Open Anyway</b> in Privacy &amp; Security</td></tr>
+</table>
+</section>
+
+</body>
+</html>
